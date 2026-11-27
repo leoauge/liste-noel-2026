@@ -6,55 +6,67 @@
 <meta name="robots" content="noindex">
 <title>Listes de Noël</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0f3b2e;--bg2:#145040;--paper:#fffdf7;--ink:#1b2b25;--on:#f6f1e4;--muted:#5b6b64;--red:#d8322c;--gold:#e9b949;--line:#d9d2bf}
+:root{--bg:#0f3b2e;--bg2:#145040;--paper:#fffdf7;--ink:#1b2b25;--on:#f6f1e4;--muted:#5b6b64;--red:#d8322c;--gold:#e9b949;--line:#e4ddca}
 *{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--on);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;
  background-image:radial-gradient(circle at 12% 8%,rgba(255,255,255,.07) 0 2px,transparent 3px),radial-gradient(circle at 70% 30%,rgba(255,255,255,.05) 0 2px,transparent 3px);background-size:90px 90px,140px 140px}
-.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
-header{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between}
-h1{font:800 clamp(34px,6vw,52px)/1.05 Grandstander,cursive;margin:0;text-wrap:balance}
-.lead{margin:8px 0 0;max-width:60ch;opacity:.9}
-.me{font-size:14px;opacity:.9}
-.me input{font:inherit;font-size:16px;padding:8px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:var(--on);width:13em;margin-top:4px}
-main{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
-@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}}
-.kid{background:var(--bg2);border-radius:20px;padding:0 clamp(14px,2.4vw,28px) 28px;box-shadow:0 14px 40px rgba(0,0,0,.25)}
-.garland{display:block;width:100%;height:46px;margin-bottom:6px}
-.kid h2{font:800 clamp(30px,4vw,40px)/1.05 Grandstander,cursive;margin:0;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
-.count{font:600 15px Nunito,sans-serif;opacity:.85}
-.bar{height:8px;border-radius:8px;background:rgba(255,255,255,.12);margin:10px 0 20px;overflow:hidden}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,14px)}
+header{padding:clamp(24px,4vw,52px) 0 18px;display:flex;flex-wrap:wrap;gap:14px 32px;align-items:end;justify-content:space-between}
+h1{font:800 clamp(32px,6vw,52px)/1.05 Grandstander,cursive;margin:0;text-wrap:balance}
+.lead{margin:8px 0 0;max-width:62ch;opacity:.9}
+.me{font-size:14px;opacity:.95}
+.me input{font:inherit;font-size:16px;padding:9px 11px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:var(--on);width:14em;margin-top:4px}
+nav{position:sticky;top:0;z-index:5;background:rgba(15,59,46,.92);backdrop-filter:blur(6px);border-bottom:1px solid rgba(255,255,255,.08)}
+nav .wrap{display:flex;gap:10px;padding-block:10px;overflow-x:auto}
+nav a{flex:none;color:var(--on);text-decoration:none;font:800 17px Grandstander,cursive;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.1);min-height:44px;display:inline-flex;align-items:center;gap:8px}
+nav a small{font:700 13px Nunito,sans-serif;opacity:.8}
+nav a:hover{background:rgba(255,255,255,.18)}
+.msg{margin:16px auto 0;padding:12px 16px;border-radius:12px;background:rgba(255,255,255,.12);font-size:15px}
+.msg:empty{display:none}
+section.kid{margin:28px 0 44px}
+.kidhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+.kid h2{font:800 clamp(30px,4.5vw,44px)/1.05 Grandstander,cursive;margin:0}
+.count{font-weight:700;opacity:.85}
+.bar{height:8px;border-radius:8px;background:rgba(255,255,255,.12);margin:12px 0 22px;overflow:hidden;max-width:420px}
 .bar i{display:block;height:100%;background:var(--gold);transition:width .5s}
-ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
-.tag{position:relative;background:var(--paper);color:var(--ink);border-radius:14px;padding:12px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:start;box-shadow:0 3px 0 rgba(0,0,0,.18)}
-.ph{width:96px;height:96px;border-radius:10px;background:#f1ecdf;display:grid;place-items:center;overflow:hidden}
-.ph img{width:100%;height:100%;object-fit:contain;background:#fff}
-.ph svg{width:52px;height:52px}
-.tag h3{margin:2px 0 0;font-size:17px;line-height:1.3;font-weight:700}
-.tag .note{margin:2px 0 0;font-size:14px}
-.tag .note a{color:var(--muted)}
-.row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:10px}
-button{font:700 15px Nunito,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:0;cursor:pointer;background:var(--red);color:#fff}
+.garland{display:block;width:100%;max-width:520px;height:34px;margin-bottom:6px}
+ul.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:clamp(14px,2vw,22px)}
+@media(max-width:560px){ul.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+.card{background:var(--paper);color:var(--ink);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 6px 0 rgba(0,0,0,.16),0 18px 30px rgba(0,0,0,.18);transition:transform .2s}
+.card:hover{transform:translateY(-3px)}
+.ph{position:relative;aspect-ratio:1/1;background:#fff;display:grid;place-items:center;border-bottom:1px solid var(--line)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:14px}
+.ph svg{width:44%;height:44%}
+.ph .ph-empty{display:grid;place-items:center;width:100%;height:100%;background:repeating-linear-gradient(45deg,#fbf6ea 0 14px,#f6efde 14px 28px)}
+.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{margin:0;font-size:17px;line-height:1.3;font-weight:800;text-wrap:balance}
+.card .link{font-size:14px;color:var(--muted)}
+.actions{margin-top:auto;padding-top:8px}
+button{font:800 15px Nunito,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:0;cursor:pointer;background:var(--red);color:#fff;width:100%}
 button.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
-button.link{background:none;color:var(--muted);min-height:36px;padding:0 4px;text-decoration:underline;font-weight:600}
+button.txt{background:none;color:var(--muted);min-height:36px;padding:0;text-decoration:underline;font-weight:700;width:auto}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 button[disabled]{opacity:.6;cursor:default}
-.tag input{font:inherit;font-size:16px;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);flex:1 1 10em}
-.taken .ph{filter:grayscale(.6);opacity:.7}
-.taken h3{text-decoration:line-through;text-decoration-color:rgba(216,50,44,.55);text-decoration-thickness:2px}
-.stamp{display:inline-block;transform:rotate(-6deg);border:2px solid var(--red);color:var(--red);border-radius:6px;padding:0 8px;font:800 13px/1.6 Grandstander,cursive;margin-right:6px}
+form.claim{display:grid;gap:8px}
+form.claim input{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);width:100%}
+form.claim .two{display:grid;grid-template-columns:1fr auto;gap:8px}
+form.claim .two button.ghost{width:auto}
+.taken .ph img,.taken .ph .ph-empty{filter:grayscale(.7);opacity:.45}
+.taken h3{color:var(--muted)}
+.stamp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-10deg);border:3px solid var(--red);color:var(--red);border-radius:8px;padding:2px 14px;font:800 clamp(18px,2.4vw,24px)/1.3 Grandstander,cursive;background:rgba(255,253,247,.88);white-space:nowrap}
 .who{font-size:14px}
-.msg{max-width:1240px;margin:0 auto 16px;padding:12px 16px;border-radius:12px;background:rgba(255,255,255,.12);font-size:15px}
-.msg:empty{display:none}
 .empty{opacity:.75;font-style:italic}
-footer{max-width:1240px;margin:0 auto;font-size:13px;opacity:.75}
-@media(prefers-reduced-motion:no-preference){.tag.pop{animation:pop .45s}@keyframes pop{40%{transform:scale(1.03)}}}
-@media(max-width:420px){.tag{grid-template-columns:72px minmax(0,1fr)}.ph{width:72px;height:72px}}
+footer{font-size:13px;opacity:.75;padding:10px 0 44px}
+@media(prefers-reduced-motion:no-preference){.card.pop{animation:pop .5s}@keyframes pop{40%{transform:scale(1.04)}}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card:hover{transform:none}}
+@media(max-width:560px){.body{padding:10px 12px 12px}.card h3{font-size:15px}button{font-size:14px;padding:0 10px}.ph img{padding:8px}}
 </style>
 </head>
 <body>
-<div class="band">
+<div class="wrap">
  <header>
   <div>
    <h1>Les listes de Noël de Nino et Ariane</h1>
@@ -63,13 +75,16 @@ footer{max-width:1240px;margin:0 auto;font-size:13px;opacity:.75}
   <label class="me">Ton prénom (ou « Mamie et Papi »…)<br><input id="myname" autocomplete="name" placeholder="Ex. Tata Sophie"></label>
  </header>
 </div>
-<div class="msg" id="msg" role="status">Chargement des listes…</div>
-<main id="lists"></main>
-<div class="band"><footer>Ne montre pas cette page aux enfants : on y voit qui offre quoi. Tu as réservé par erreur ? Le bouton « Annuler » apparaît sur ton téléphone ou ordinateur, celui qui a servi à réserver.</footer></div>
+<nav><div class="wrap" id="nav"></div></nav>
+<div class="wrap">
+ <div class="msg" id="msg" role="status">Chargement des listes…</div>
+ <main id="lists"></main>
+ <footer>Ne montre pas cette page aux enfants : on y voit qui offre quoi. Tu as réservé par erreur ? Le bouton « Annuler » apparaît sur l'appareil qui a servi à réserver.</footer>
+</div>
 
 <script>
 {
-// Colle ici l'adresse de l'application Web Apps Script (se termine par /exec)
+// Adresse de l'application Web Apps Script (se termine par /exec)
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxJhzZJCJPXQGetlVjutK4Fnpc-dCsQHa8VXBgUaDfyNDjXKvRDP4NxVmhrrpulz64E/exec";
 
 const KIDS=[{id:"nino",name:"Nino"},{id:"ariane",name:"Ariane"}];
@@ -78,59 +93,60 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const msg=t=>{$("#msg").textContent=t||""};
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-let tokens=store.get("noel-tokens",{});
+let tokens=store.get("noel-tokens2",{});
 const nameIn=$("#myname");nameIn.value=store.get("noel-name","");
 nameIn.addEventListener("input",()=>store.set("noel-name",nameIn.value.trim()));
-const key=g=>g.row+"|"+g.title;
-const kidOf=k=>String(k).trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+const gid=g=>g.tab+"-"+g.row;
+const tkey=g=>gid(g)+"|"+g.title;
 
 const giftSVG=`<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="20" width="34" height="22" rx="3" fill="#d8322c"/><rect x="5" y="14" width="38" height="8" rx="2" fill="#b8261f"/><rect x="21" y="14" width="6" height="28" fill="#e9b949"/><path d="M24 14c-6-9-14-6-11-1 2 3 8 2 11 1zm0 0c6-9 14-6 11-1-2 3-8 2-11 1z" fill="#e9b949"/></svg>`;
+const placeholder=`<div class="ph-empty">${giftSVG}</div>`;
 function garland(){
- const b=Array.from({length:9},(_,i)=>{const x=6+i*11.1,y=14+Math.sin(i/8*Math.PI)*16,c=["#d8322c","#e9b949","#f6f1e4"][i%3];
+ const b=Array.from({length:9},(_,i)=>{const x=6+i*11.1,y=8+Math.sin(i/8*Math.PI)*12,c=["#d8322c","#e9b949","#f6f1e4"][i%3];
   return `<rect x="${x-1.4}" y="${y-2}" width="2.8" height="3" fill="#6b7a70"/><ellipse cx="${x}" cy="${y+4.5}" rx="2.6" ry="4" fill="${c}"/>`}).join("");
- return `<svg class="garland" viewBox="0 0 100 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10 Q50 44 100 10" stroke="#3d7a5f" stroke-width="1.4" fill="none" vector-effect="non-scaling-stroke"/>${b}</svg>`;
+ return `<svg class="garland" viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 Q50 32 100 6" stroke="#3d7a5f" stroke-width="1.4" fill="none" vector-effect="non-scaling-stroke"/>${b}</svg>`;
 }
-function tagHTML(g){
- const k=key(g),mine=!!tokens[k];
- const ph=`<div class="ph">${g.photo?`<img src="${esc(g.photo)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(document.createRange().createContextualFragment(this.dataset.f))" data-f='${giftSVG}'>`:giftSVG}</div>`;
- const link=g.link?`<p class="note"><a href="${esc(g.link)}" target="_blank" rel="noopener">Voir le produit</a></p>`:"";
- let body;
+function cardHTML(g){
+ const id=gid(g),mine=!!tokens[tkey(g)];
+ const img=g.photo?`<img src="${esc(g.photo)}" alt="${esc(g.title)}" loading="lazy" referrerpolicy="no-referrer" data-fallback>`:placeholder;
+ const link=g.link?`<a class="link" href="${esc(g.link)}" target="_blank" rel="noopener">Voir le produit ↗</a>`:"";
+ let act;
  if(g.by){
-  body=`<div class="row"><span class="who"><span class="stamp">Réservé</span>par <b>${esc(g.by)}</b>${mine?" (toi)":""}</span>${mine?`<button class="link" data-cancel="${g.row}">Annuler</button>`:""}</div>`;
- }else if(openFor===g.row){
-  body=`<form class="row" data-form="${g.row}"><input name="n" required maxlength="40" placeholder="Ton prénom" value="${esc(nameIn.value)}" aria-label="Ton prénom"><button ${busy?"disabled":""}>Confirmer</button><button type="button" class="ghost" data-close>Annuler</button></form>`;
+  act=`<div class="who">Offert par <b>${esc(g.by)}</b>${mine?" (toi)":""}</div>${mine?`<button class="txt" data-cancel="${id}">Annuler ma réservation</button>`:""}`;
+ }else if(openFor===id){
+  act=`<form class="claim" data-form="${id}"><input name="n" required maxlength="40" placeholder="Ton prénom" value="${esc(nameIn.value)}" aria-label="Ton prénom"><div class="two"><button ${busy?"disabled":""}>Confirmer</button><button type="button" class="ghost" data-close>✕</button></div></form>`;
  }else{
-  body=`<div class="row"><button data-open="${g.row}" ${SCRIPT_URL?"":"disabled"}>Je l'offre</button></div>`;
+  act=`<button data-open="${id}">Je l'offre</button>`;
  }
- return `<li class="tag${g.by?" taken":""}${lastPop===g.row?" pop":""}">${ph}<div><h3>${esc(g.title)}</h3>${link}${body}</div></li>`;
+ return `<li class="card${g.by?" taken":""}${lastPop===id?" pop":""}"><div class="ph">${img}${g.by?`<span class="stamp">Réservé</span>`:""}</div>
+  <div class="body"><h3>${esc(g.title)}</h3>${link}<div class="actions">${act}</div></div></li>`;
 }
 function render(){
- $("#lists").innerHTML=KIDS.map(k=>{
-  const list=gifts.filter(g=>kidOf(g.kid)===k.id);
-  const n=list.filter(g=>g.by).length,pct=list.length?Math.round(n/list.length*100):0;
-  return `<section class="kid" aria-labelledby="h-${k.id}">${garland()}<h2 id="h-${k.id}">${k.name}<span class="count">${n} sur ${list.length} réservé${n>1?"s":""}</span></h2>
+ const counts=KIDS.map(k=>{const l=gifts.filter(g=>g.kid===k.id);return{k,l,n:l.filter(g=>g.by).length}});
+ $("#nav").innerHTML=counts.map(({k,l,n})=>`<a href="#${k.id}">${k.name}<small>${loaded?(l.length-n)+" dispo":""}</small></a>`).join("");
+ $("#lists").innerHTML=counts.map(({k,l,n})=>{
+  const pct=l.length?Math.round(n/l.length*100):0;
+  return `<section class="kid" id="${k.id}" aria-labelledby="h-${k.id}">${garland()}<div class="kidhead"><h2 id="h-${k.id}">${k.name}</h2><span class="count">${n} sur ${l.length} réservé${n>1?"s":""}</span></div>
    <div class="bar" aria-hidden="true"><i style="width:${pct}%"></i></div>
-   <ul>${list.length?list.map(tagHTML).join(""):`<li class="empty">${loaded?"Pas encore d'idées sur la liste.":"…"}</li>`}</ul></section>`;
+   <ul class="grid">${l.length?l.map(cardHTML).join(""):`<li class="empty">${loaded?"Pas encore d'idées sur la liste.":"…"}</li>`}</ul></section>`;
  }).join("");
+ for(const im of document.querySelectorAll("img[data-fallback]"))im.addEventListener("error",()=>{im.outerHTML=placeholder},{once:true});
  lastPop=null;
  const f=document.querySelector("[data-form] input");if(f&&!f.value)f.focus();
 }
 async function load(){
- if(!SCRIPT_URL){msg("La page n'est pas encore reliée au tableau (adresse du script manquante).");render();return}
  try{const r=await fetch(SCRIPT_URL,{cache:"no-store"});const d=await r.json();if(!d.ok)throw 0;gifts=d.gifts;loaded=true;msg("");render()}
  catch(e){msg("Impossible de charger les listes pour le moment. Réessaie dans un instant.")}
 }
-async function post(body){
- const r=await fetch(SCRIPT_URL,{method:"POST",body:JSON.stringify(body)});return r.json();
-}
+const post=async body=>(await fetch(SCRIPT_URL,{method:"POST",body:JSON.stringify(body)})).json();
 async function reserve(g,name){
  busy=true;render();
  try{
-  const d=await post({action:"reserve",row:g.row,title:g.title,name});
+  const d=await post({action:"reserve",tab:g.tab,row:g.row,title:g.title,name});
   if(d.gifts)gifts=d.gifts;
-  if(d.ok){tokens[key(g)]=d.token;store.set("noel-tokens",tokens);openFor=null;lastPop=g.row;msg("C'est noté, merci "+name+" !")}
+  if(d.ok){tokens[tkey(g)]=d.token;store.set("noel-tokens2",tokens);openFor=null;lastPop=gid(g);msg("C'est noté, merci "+name+" !")}
   else if(d.error==="taken"){openFor=null;msg("Oups, quelqu'un vient juste de le réserver !")}
-  else if(d.error==="changed"){openFor=null;msg("La liste vient de changer, jette un œil à nouveau.")}
+  else if(d.error==="changed"||d.error==="not_found"){openFor=null;msg("La liste vient de changer, jette un œil à nouveau.")}
   else msg("La réservation n'a pas marché, réessaie.");
  }catch(e){msg("La réservation n'a pas marché (connexion ?), réessaie.")}
  busy=false;render();
@@ -138,24 +154,24 @@ async function reserve(g,name){
 async function cancel(g){
  busy=true;
  try{
-  const d=await post({action:"cancel",row:g.row,title:g.title,token:tokens[key(g)]});
+  const d=await post({action:"cancel",tab:g.tab,row:g.row,title:g.title,token:tokens[tkey(g)]});
   if(d.gifts)gifts=d.gifts;
-  if(d.ok){delete tokens[key(g)];store.set("noel-tokens",tokens);msg("Réservation annulée.")}
+  if(d.ok){delete tokens[tkey(g)];store.set("noel-tokens2",tokens);msg("Réservation annulée.")}
   else msg("Impossible d'annuler depuis cet appareil. Demande à Léo.");
  }catch(e){msg("L'annulation n'a pas marché, réessaie.")}
  busy=false;render();
 }
-const byRow=r=>gifts.find(g=>g.row===Number(r));
+const byId=id=>gifts.find(g=>gid(g)===id);
 document.addEventListener("click",e=>{
  const t=e.target.closest("button");if(!t||busy)return;
- if(t.dataset.open){openFor=Number(t.dataset.open);render()}
+ if(t.dataset.open){openFor=t.dataset.open;render()}
  else if(t.hasAttribute("data-close")){openFor=null;render()}
- else if(t.dataset.cancel){const g=byRow(t.dataset.cancel);if(g)cancel(g)}
+ else if(t.dataset.cancel){const g=byId(t.dataset.cancel);if(g)cancel(g)}
 });
 document.addEventListener("submit",e=>{
  e.preventDefault();const f=e.target;if(!f.dataset.form||busy)return;
  const n=f.n.value.trim();if(!n)return;nameIn.value=n;store.set("noel-name",n);
- const g=byRow(f.dataset.form);if(g)reserve(g,n);
+ const g=byId(f.dataset.form);if(g)reserve(g,n);
 });
 render();load();
 setInterval(()=>{if(!busy&&openFor===null&&document.visibilityState==="visible")load()},60000);
