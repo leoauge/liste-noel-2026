@@ -16,9 +16,7 @@ body{margin:0;background:var(--bg);color:var(--on);font:16px/1.55 Nunito,system-
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,14px)}
 header{padding:clamp(48px,6vw,64px) 0 18px;display:flex;flex-wrap:wrap;gap:14px 32px;align-items:end;justify-content:space-between}
 h1{font:800 clamp(32px,6vw,52px)/1.05 Grandstander,cursive;margin:0;text-wrap:balance}
-.lead{margin:8px 0 0;max-width:62ch;opacity:.9}
-.me{font-size:14px;opacity:.95}
-.me input{font:inherit;font-size:16px;padding:9px 11px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:var(--on);width:14em;margin-top:4px}
+.lead{margin:10px 0 0;opacity:.9}
 nav{position:sticky;top:0;z-index:5;background:rgba(15,59,46,.92);backdrop-filter:blur(6px);border-bottom:1px solid rgba(255,255,255,.08)}
 nav .wrap{display:flex;gap:10px;padding-block:10px;overflow-x:auto}
 nav a{flex:none;color:var(--on);text-decoration:none;font:800 17px Grandstander,cursive;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.1);min-height:44px;display:inline-flex;align-items:center;gap:8px}
@@ -86,9 +84,8 @@ footer{font-size:13px;opacity:.75;padding:10px 0 44px}
  <header>
   <div>
    <h1>Les listes de Noël de Nino et Ariane</h1>
-   <p class="lead">Choisis un cadeau et clique sur « Je l'offre » : il sera marqué comme pris pour tout le monde, et personne n'offrira le même.</p>
+   <p class="lead">Clique sur « Je l'offre » pour réserver un cadeau : il sera marqué comme pris pour tout le monde.</p>
   </div>
-  <label class="me">Ton prénom (ou « Mamie et Papi »…)<br><input id="myname" autocomplete="name" placeholder="Ex. Tata Sophie"></label>
  </header>
 </div>
 <nav><div class="wrap" id="nav"></div></nav>
@@ -110,8 +107,6 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const msg=t=>{$("#msg").textContent=t||""};
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let tokens=store.get("noel-tokens2",{});
-const nameIn=$("#myname");nameIn.value=store.get("noel-name","");
-nameIn.addEventListener("input",()=>store.set("noel-name",nameIn.value.trim()));
 const gid=g=>"r"+g.row;
 const kidOf=k=>String(k).trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 const tkey=g=>gid(g)+"|"+g.title;
@@ -132,7 +127,7 @@ function cardHTML(g){
  if(g.by){
   act=`<div class="who">Offert par <b>${esc(g.by)}</b>${mine?" (toi)":""}</div>${mine?`<button class="txt" data-cancel="${id}">Annuler ma réservation</button>`:""}`;
  }else if(openFor===id){
-  act=`<form class="claim" data-form="${id}"><input name="n" required maxlength="40" placeholder="Ton prénom" value="${esc(nameIn.value)}" aria-label="Ton prénom"><div class="two"><button ${busy?"disabled":""}>Confirmer</button><button type="button" class="ghost" data-close>✕</button></div></form>`;
+  act=`<form class="claim" data-form="${id}"><input name="n" required maxlength="40" placeholder="Ton prénom" value="${esc(store.get("noel-name",""))}" aria-label="Ton prénom"><div class="two"><button ${busy?"disabled":""}>Confirmer</button><button type="button" class="ghost" data-close>✕</button></div></form>`;
  }else{
   act=`<button data-open="${id}">Je l'offre</button>`;
  }
@@ -187,7 +182,7 @@ document.addEventListener("click",e=>{
 });
 document.addEventListener("submit",e=>{
  e.preventDefault();const f=e.target;if(!f.dataset.form||busy)return;
- const n=f.n.value.trim();if(!n)return;nameIn.value=n;store.set("noel-name",n);
+ const n=f.n.value.trim();if(!n)return;store.set("noel-name",n);
  const g=byId(f.dataset.form);if(g)reserve(g,n);
 });
 render();load();
