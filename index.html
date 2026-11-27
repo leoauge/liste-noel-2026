@@ -96,7 +96,8 @@ const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e)
 let tokens=store.get("noel-tokens2",{});
 const nameIn=$("#myname");nameIn.value=store.get("noel-name","");
 nameIn.addEventListener("input",()=>store.set("noel-name",nameIn.value.trim()));
-const gid=g=>g.tab+"-"+g.row;
+const gid=g=>"r"+g.row;
+const kidOf=k=>String(k).trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 const tkey=g=>gid(g)+"|"+g.title;
 
 const giftSVG=`<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="20" width="34" height="22" rx="3" fill="#d8322c"/><rect x="5" y="14" width="38" height="8" rx="2" fill="#b8261f"/><rect x="21" y="14" width="6" height="28" fill="#e9b949"/><path d="M24 14c-6-9-14-6-11-1 2 3 8 2 11 1zm0 0c6-9 14-6 11-1-2 3-8 2-11 1z" fill="#e9b949"/></svg>`;
@@ -122,7 +123,7 @@ function cardHTML(g){
   <div class="body"><h3>${esc(g.title)}</h3>${link}<div class="actions">${act}</div></div></li>`;
 }
 function render(){
- const counts=KIDS.map(k=>{const l=gifts.filter(g=>g.kid===k.id);return{k,l,n:l.filter(g=>g.by).length}});
+ const counts=KIDS.map(k=>{const l=gifts.filter(g=>kidOf(g.kid)===k.id);return{k,l,n:l.filter(g=>g.by).length}});
  $("#nav").innerHTML=counts.map(({k,l,n})=>`<a href="#${k.id}">${k.name}<small>${loaded?(l.length-n)+" dispo":""}</small></a>`).join("");
  $("#lists").innerHTML=counts.map(({k,l,n})=>{
   const pct=l.length?Math.round(n/l.length*100):0;
@@ -142,7 +143,7 @@ const post=async body=>(await fetch(SCRIPT_URL,{method:"POST",body:JSON.stringif
 async function reserve(g,name){
  busy=true;render();
  try{
-  const d=await post({action:"reserve",tab:g.tab,row:g.row,title:g.title,name});
+  const d=await post({action:"reserve",row:g.row,title:g.title,name});
   if(d.gifts)gifts=d.gifts;
   if(d.ok){tokens[tkey(g)]=d.token;store.set("noel-tokens2",tokens);openFor=null;lastPop=gid(g);msg("C'est noté, merci "+name+" !")}
   else if(d.error==="taken"){openFor=null;msg("Oups, quelqu'un vient juste de le réserver !")}
@@ -154,7 +155,7 @@ async function reserve(g,name){
 async function cancel(g){
  busy=true;
  try{
-  const d=await post({action:"cancel",tab:g.tab,row:g.row,title:g.title,token:tokens[tkey(g)]});
+  const d=await post({action:"cancel",row:g.row,title:g.title,token:tokens[tkey(g)]});
   if(d.gifts)gifts=d.gifts;
   if(d.ok){delete tokens[tkey(g)];store.set("noel-tokens2",tokens);msg("Réservation annulée.")}
   else msg("Impossible d'annuler depuis cet appareil. Demande à Léo.");

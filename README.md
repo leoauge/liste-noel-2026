@@ -9,10 +9,10 @@ L'adresse de l'application Web (`…/exec`) se met dans la constante `SCRIPT_URL
 
 ## Gérer les listes
 
-Tout se fait dans le Google Sheet, un onglet par enfant (« Nino » et « Ariane »), à partir de la ligne 5 :
+Tout se fait dans le Google Sheet, à partir de la ligne 5 :
 
-| A Cadeau | B Photo | C Lien | D Réservé par | E code (ne pas toucher) |
-|---|---|---|---|---|
+| A Enfant | B Cadeau | C Photo | D Lien | E Réservé par | F (code, ne pas toucher) |
+|---|---|---|---|---|---|
 
 - **Photo** : colle l'adresse d'une image. Pour l'obtenir, fais un clic droit sur la photo du produit, puis « Copier l'adresse de l'image ».
-- Pour annuler une réservation à la main, efface les colonnes D et E de la ligne.
+- Pour annuler une réservation à la main, efface les colonnes E et F de la ligne.
