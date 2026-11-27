@@ -14,7 +14,7 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--on);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;
  background-image:radial-gradient(circle at 12% 8%,rgba(255,255,255,.07) 0 2px,transparent 3px),radial-gradient(circle at 70% 30%,rgba(255,255,255,.05) 0 2px,transparent 3px);background-size:90px 90px,140px 140px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,14px)}
-header{padding:clamp(24px,4vw,52px) 0 18px;display:flex;flex-wrap:wrap;gap:14px 32px;align-items:end;justify-content:space-between}
+header{padding:clamp(48px,6vw,64px) 0 18px;display:flex;flex-wrap:wrap;gap:14px 32px;align-items:end;justify-content:space-between}
 h1{font:800 clamp(32px,6vw,52px)/1.05 Grandstander,cursive;margin:0;text-wrap:balance}
 .lead{margin:8px 0 0;max-width:62ch;opacity:.9}
 .me{font-size:14px;opacity:.95}
@@ -27,12 +27,27 @@ nav a:hover{background:rgba(255,255,255,.18)}
 .msg{margin:16px auto 0;padding:12px 16px;border-radius:12px;background:rgba(255,255,255,.12);font-size:15px}
 .msg:empty{display:none}
 section.kid{margin:28px 0 44px}
-.kidhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
 .kid h2{font:800 clamp(30px,4.5vw,44px)/1.05 Grandstander,cursive;margin:0}
 .count{font-weight:700;opacity:.85}
 .bar{height:8px;border-radius:8px;background:rgba(255,255,255,.12);margin:12px 0 22px;overflow:hidden;max-width:420px}
 .bar i{display:block;height:100%;background:var(--gold);transition:width .5s}
-.garland{display:block;width:100%;max-width:520px;height:34px;margin-bottom:6px}
+.deco{position:relative;height:60px;z-index:2}
+.fir{display:block;filter:drop-shadow(0 4px 4px rgba(0,0,0,.35))}
+#baubles{position:absolute;inset:0;pointer-events:none}
+.bauble{position:absolute;top:28px;width:30px;transform-origin:15px 0;animation:swing 5s ease-in-out infinite alternate}
+.bauble i{display:block;width:1.5px;margin:0 auto;background:linear-gradient(#c9b27a,#8a7442)}
+.bauble svg{display:block;width:30px;height:38px;filter:drop-shadow(0 6px 6px rgba(0,0,0,.3))}
+@keyframes swing{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@media(max-width:700px){.bauble.hide-s{display:none}}
+body::before{content:"";position:fixed;inset:-200px 0 0;pointer-events:none;z-index:1;opacity:.55;
+ background-image:radial-gradient(circle,#fff 0 1.4px,transparent 2px),radial-gradient(circle,#fff 0 1px,transparent 1.6px),radial-gradient(circle,rgba(255,255,255,.8) 0 2px,transparent 2.6px);
+ background-size:170px 170px,110px 110px,260px 260px;background-position:0 0,40px 60px,90px 20px;animation:snow 28s linear infinite}
+@keyframes snow{to{background-position:30px 170px,60px 170px,110px 260px}}
+.wrap,nav,main{position:relative;z-index:2}
+.kidhead{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.kidhead .star{width:34px;height:34px;flex:none;filter:drop-shadow(0 0 8px rgba(233,185,73,.55))}
+.kidhead .rule{flex:1;height:2px;background:linear-gradient(90deg,rgba(233,185,73,.8),rgba(233,185,73,0));border-radius:2px;min-width:40px}
+@media(prefers-reduced-motion:reduce){.bauble,body::before{animation:none}}
 ul.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:clamp(14px,2vw,22px)}
 @media(max-width:560px){ul.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 .card{background:var(--paper);color:var(--ink);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 6px 0 rgba(0,0,0,.16),0 18px 30px rgba(0,0,0,.18);transition:transform .2s}
@@ -66,6 +81,7 @@ footer{font-size:13px;opacity:.75;padding:10px 0 44px}
 </style>
 </head>
 <body>
+<div class="deco" aria-hidden="true"><svg class="fir" width="100%" height="60"><defs><radialGradient id="glow"><stop offset="0" stop-color="#ffd76a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></radialGradient><pattern id="fir" width="80" height="44" patternUnits="userSpaceOnUse" patternTransform="scale(1.35)"><path d="M0 20 Q20 17 40 20 T80 20" stroke="#123f2f" stroke-width="4" fill="none"/><g stroke-width="2.2" stroke-linecap="round" fill="none"><path d="M0.0 20.0l4 -11M0.0 20.0l4 9" stroke="#1d6a4c"/><path d="M3.0 20.7l4 -11M3.0 20.7l4 9" stroke="#2a8160"/><path d="M6.0 21.4l4 -11M6.0 21.4l4 9" stroke="#154e39"/><path d="M9.0 21.9l4 -11M9.0 21.9l4 9" stroke="#237556"/><path d="M12.0 22.4l4 -11M12.0 22.4l4 9" stroke="#1d6a4c"/><path d="M15.0 22.8l4 -11M15.0 22.8l4 9" stroke="#2a8160"/><path d="M18.0 23.0l4 -11M18.0 23.0l4 9" stroke="#154e39"/><path d="M21.0 23.0l4 -11M21.0 23.0l4 9" stroke="#237556"/><path d="M24.0 22.9l4 -11M24.0 22.9l4 9" stroke="#1d6a4c"/><path d="M27.0 22.6l4 -11M27.0 22.6l4 9" stroke="#2a8160"/><path d="M30.0 22.1l4 -11M30.0 22.1l4 9" stroke="#154e39"/><path d="M33.0 21.6l4 -11M33.0 21.6l4 9" stroke="#237556"/><path d="M36.0 20.9l4 -11M36.0 20.9l4 9" stroke="#1d6a4c"/><path d="M39.0 20.2l4 -11M39.0 20.2l4 9" stroke="#2a8160"/><path d="M42.0 19.5l4 -11M42.0 19.5l4 9" stroke="#154e39"/><path d="M45.0 18.9l4 -11M45.0 18.9l4 9" stroke="#237556"/><path d="M48.0 18.2l4 -11M48.0 18.2l4 9" stroke="#1d6a4c"/><path d="M51.0 17.7l4 -11M51.0 17.7l4 9" stroke="#2a8160"/><path d="M54.0 17.3l4 -11M54.0 17.3l4 9" stroke="#154e39"/><path d="M57.0 17.1l4 -11M57.0 17.1l4 9" stroke="#237556"/><path d="M60.0 17.0l4 -11M60.0 17.0l4 9" stroke="#1d6a4c"/><path d="M63.0 17.1l4 -11M63.0 17.1l4 9" stroke="#2a8160"/><path d="M66.0 17.3l4 -11M66.0 17.3l4 9" stroke="#154e39"/><path d="M69.0 17.7l4 -11M69.0 17.7l4 9" stroke="#237556"/><path d="M72.0 18.2l4 -11M72.0 18.2l4 9" stroke="#1d6a4c"/><path d="M75.0 18.9l4 -11M75.0 18.9l4 9" stroke="#2a8160"/><path d="M78.0 19.5l4 -11M78.0 19.5l4 9" stroke="#154e39"/><path d="M1.5 22.0l5 -9M1.5 22.0l5 7" stroke="#2a8160"/><path d="M4.5 22.7l5 -9M4.5 22.7l5 7" stroke="#154e39"/><path d="M7.5 23.4l5 -9M7.5 23.4l5 7" stroke="#237556"/><path d="M10.5 23.9l5 -9M10.5 23.9l5 7" stroke="#1d6a4c"/><path d="M13.5 24.4l5 -9M13.5 24.4l5 7" stroke="#2a8160"/><path d="M16.5 24.8l5 -9M16.5 24.8l5 7" stroke="#154e39"/><path d="M19.5 25.0l5 -9M19.5 25.0l5 7" stroke="#237556"/><path d="M22.5 25.0l5 -9M22.5 25.0l5 7" stroke="#1d6a4c"/><path d="M25.5 24.9l5 -9M25.5 24.9l5 7" stroke="#2a8160"/><path d="M28.5 24.6l5 -9M28.5 24.6l5 7" stroke="#154e39"/><path d="M31.5 24.1l5 -9M31.5 24.1l5 7" stroke="#237556"/><path d="M34.5 23.6l5 -9M34.5 23.6l5 7" stroke="#1d6a4c"/><path d="M37.5 22.9l5 -9M37.5 22.9l5 7" stroke="#2a8160"/><path d="M40.5 22.2l5 -9M40.5 22.2l5 7" stroke="#154e39"/><path d="M43.5 21.5l5 -9M43.5 21.5l5 7" stroke="#237556"/><path d="M46.5 20.9l5 -9M46.5 20.9l5 7" stroke="#1d6a4c"/><path d="M49.5 20.2l5 -9M49.5 20.2l5 7" stroke="#2a8160"/><path d="M52.5 19.7l5 -9M52.5 19.7l5 7" stroke="#154e39"/><path d="M55.5 19.3l5 -9M55.5 19.3l5 7" stroke="#237556"/><path d="M58.5 19.1l5 -9M58.5 19.1l5 7" stroke="#1d6a4c"/><path d="M61.5 19.0l5 -9M61.5 19.0l5 7" stroke="#2a8160"/><path d="M64.5 19.1l5 -9M64.5 19.1l5 7" stroke="#154e39"/><path d="M67.5 19.3l5 -9M67.5 19.3l5 7" stroke="#237556"/><path d="M70.5 19.7l5 -9M70.5 19.7l5 7" stroke="#1d6a4c"/><path d="M73.5 20.2l5 -9M73.5 20.2l5 7" stroke="#2a8160"/><path d="M76.5 20.9l5 -9M76.5 20.9l5 7" stroke="#154e39"/><path d="M79.5 21.5l5 -9M79.5 21.5l5 7" stroke="#237556"/></g><g><circle cx="31" cy="27" r="2.6" fill="#c62a24"/><circle cx="35" cy="29" r="2.3" fill="#d8322c"/><circle cx="33" cy="24.5" r="2" fill="#b8261f"/><circle cx="32" cy="26" r=".7" fill="#fff" opacity=".7"/></g><circle cx="64" cy="14" r="5" fill="url(#glow)"/><circle cx="64" cy="14" r="1.8" fill="#ffe6a0"/><circle cx="12" cy="25" r="5" fill="url(#glow)"/><circle cx="12" cy="25" r="1.6" fill="#fff4d6"/></pattern></defs><rect width="100%" height="60" fill="url(#fir)"/></svg><div id="baubles"></div></div>
 <div class="wrap">
  <header>
   <div>
@@ -102,11 +118,12 @@ const tkey=g=>gid(g)+"|"+g.title;
 
 const giftSVG=`<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="20" width="34" height="22" rx="3" fill="#d8322c"/><rect x="5" y="14" width="38" height="8" rx="2" fill="#b8261f"/><rect x="21" y="14" width="6" height="28" fill="#e9b949"/><path d="M24 14c-6-9-14-6-11-1 2 3 8 2 11 1zm0 0c6-9 14-6 11-1-2 3-8 2-11 1z" fill="#e9b949"/></svg>`;
 const placeholder=`<div class="ph-empty">${giftSVG}</div>`;
-function garland(){
- const b=Array.from({length:9},(_,i)=>{const x=6+i*11.1,y=8+Math.sin(i/8*Math.PI)*12,c=["#d8322c","#e9b949","#f6f1e4"][i%3];
-  return `<rect x="${x-1.4}" y="${y-2}" width="2.8" height="3" fill="#6b7a70"/><ellipse cx="${x}" cy="${y+4.5}" rx="2.6" ry="4" fill="${c}"/>`}).join("");
- return `<svg class="garland" viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 Q50 32 100 6" stroke="#3d7a5f" stroke-width="1.4" fill="none" vector-effect="non-scaling-stroke"/>${b}</svg>`;
+const STAR=`<svg class="star" viewBox="0 0 24 24"><path d="M12 1.8l2.9 6.4 7 .7-5.3 4.7 1.5 6.9L12 17l-6.1 3.5 1.5-6.9L2.1 8.9l7-.7z" fill="#e9b949" stroke="#f7d98a" stroke-width=".8" stroke-linejoin="round"/></svg>`;
+function baubles(){
+ const set=[["#d8322c","#8e1712",8,14],["#e9b949","#a77b14",22,40,1],["#f6f1e4","#b9b2a0",37,22],["#2f8f6a","#145040",52,46,1],["#d8322c","#8e1712",67,18],["#e9b949","#a77b14",81,36,1],["#f6f1e4","#b9b2a0",93,24]];
+ document.getElementById("baubles").innerHTML=set.map(([c,d,x,len,h],i)=>`<div class="bauble${h?" hide-s":""}" style="left:calc(${x}% - 15px);animation-delay:-${i*0.7}s"><i style="height:${len}px"></i><svg viewBox="0 0 30 38"><defs><radialGradient id="b${i}" cx=".35" cy=".35" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".18" stop-color="${c}"/><stop offset="1" stop-color="${d}"/></radialGradient></defs><rect x="11" y="0" width="8" height="6" rx="1.5" fill="#c9a24a"/><circle cx="15" cy="21" r="13.5" fill="url(#b${i})"/><path d="M4 20q11 6 22 0" stroke="rgba(255,255,255,.35)" stroke-width="1.5" fill="none"/></svg></div>`).join("");
 }
+baubles();
 function cardHTML(g){
  const id=gid(g),mine=!!tokens[tkey(g)];
  const img=g.photo?`<img src="${esc(g.photo)}" alt="${esc(g.title)}" loading="lazy" referrerpolicy="no-referrer" data-fallback>`:placeholder;
@@ -127,8 +144,7 @@ function render(){
  $("#nav").innerHTML=counts.map(({k,l,n})=>`<a href="#${k.id}">${k.name}</a>`).join("");
  $("#lists").innerHTML=counts.map(({k,l,n})=>{
   const pct=l.length?Math.round(n/l.length*100):0;
-  return `<section class="kid" id="${k.id}" aria-labelledby="h-${k.id}">${garland()}<div class="kidhead"><h2 id="h-${k.id}">${k.name}</h2></div>
-   <div class="bar" aria-hidden="true"><i style="width:${pct}%"></i></div>
+  return `<section class="kid" id="${k.id}" aria-labelledby="h-${k.id}"><div class="kidhead">${STAR}<h2 id="h-${k.id}">${k.name}</h2><span class="rule"></span></div>
    <ul class="grid">${l.length?l.map(cardHTML).join(""):`<li class="empty">${loaded?"Pas encore d'idées sur la liste.":"…"}</li>`}</ul></section>`;
  }).join("");
  for(const im of document.querySelectorAll("img[data-fallback]"))im.addEventListener("error",()=>{im.outerHTML=placeholder},{once:true});
