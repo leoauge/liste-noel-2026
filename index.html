@@ -124,10 +124,10 @@ function cardHTML(g){
 }
 function render(){
  const counts=KIDS.map(k=>{const l=gifts.filter(g=>kidOf(g.kid)===k.id);return{k,l,n:l.filter(g=>g.by).length}});
- $("#nav").innerHTML=counts.map(({k,l,n})=>`<a href="#${k.id}">${k.name}<small>${loaded?(l.length-n)+" dispo":""}</small></a>`).join("");
+ $("#nav").innerHTML=counts.map(({k,l,n})=>`<a href="#${k.id}">${k.name}</a>`).join("");
  $("#lists").innerHTML=counts.map(({k,l,n})=>{
   const pct=l.length?Math.round(n/l.length*100):0;
-  return `<section class="kid" id="${k.id}" aria-labelledby="h-${k.id}">${garland()}<div class="kidhead"><h2 id="h-${k.id}">${k.name}</h2><span class="count">${n} sur ${l.length} réservé${n>1?"s":""}</span></div>
+  return `<section class="kid" id="${k.id}" aria-labelledby="h-${k.id}">${garland()}<div class="kidhead"><h2 id="h-${k.id}">${k.name}</h2></div>
    <div class="bar" aria-hidden="true"><i style="width:${pct}%"></i></div>
    <ul class="grid">${l.length?l.map(cardHTML).join(""):`<li class="empty">${loaded?"Pas encore d'idées sur la liste.":"…"}</li>`}</ul></section>`;
  }).join("");
