@@ -4,6 +4,9 @@
  * Colonnes attendues dans l'onglet (en-têtes en ligne 4, cadeaux à partir de la ligne 5) :
  *   A Enfant | B Cadeau | C Photo (adresse d'une image) | D Lien | E Réservé par | F (code secret, rempli par le script)
  *
+ * Adresse d'envoi des colis : onglet « Adresse », cellule A1 (jamais publiée sur GitHub,
+ * elle n'est envoyée qu'à la personne qui vient de réserver).
+ *
  * Déploiement : Déployer → Nouveau déploiement → Application Web
  *   Exécuter en tant que : Moi    Qui a accès : Tout le monde
  */
@@ -40,6 +43,11 @@ function readGifts_() {
   return out;
 }
 
+function address_() {
+  const sh = SpreadsheetApp.getActive().getSheetByName('Adresse');
+  return sh ? String(sh.getRange('A1').getDisplayValue()).trim() : '';
+}
+
 function doGet() {
   return json_({ ok: true, gifts: readGifts_() });
 }
@@ -63,7 +71,7 @@ function doPost(e) {
       if (String(v[4]).trim()) return json_({ ok: false, error: 'taken', gifts: readGifts_() });
       const token = Utilities.getUuid();
       sh.getRange(row, 5, 1, 2).setValues([[name, token]]);
-      return json_({ ok: true, token, gifts: readGifts_() });
+      return json_({ ok: true, token, address: address_(), gifts: readGifts_() });
     }
     if (req.action === 'cancel') {
       if (!req.token || String(v[5]) !== String(req.token)) return json_({ ok: false, error: 'forbidden' });

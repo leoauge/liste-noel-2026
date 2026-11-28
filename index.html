@@ -81,6 +81,7 @@ form.claim .two button.ghost{width:auto}
 .taken h3{color:var(--muted)}
 .stamp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-10deg);border:3px solid var(--red);color:var(--red);border-radius:8px;padding:2px 14px;font:800 clamp(18px,2.4vw,24px)/1.3 Grandstander,cursive;background:rgba(255,253,247,.88);white-space:nowrap}
 .who{font-size:14px}
+.ship{margin:8px 0 4px;padding:10px 12px;border-radius:10px;background:#f1f7f3;border:1px dashed #9cc5ad;font-size:14px;display:grid;gap:2px}.ship b{font-size:13px;color:var(--muted)}.ship span{white-space:pre-line}.ship button.txt{justify-self:start}
 .empty{opacity:.75;font-style:italic}
 footer{font-size:13px;opacity:.75;padding:10px 0 44px}
 @media(prefers-reduced-motion:no-preference){.card.pop{animation:pop .5s}@keyframes pop{40%{transform:scale(1.04)}}}
@@ -117,6 +118,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const msg=t=>{$("#msg").textContent=t||""};
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let tokens=store.get("noel-tokens2",{});
+let addr=store.get("noel-address","");
 const gid=g=>"r"+g.row;
 const kidOf=k=>String(k).trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 const tkey=g=>gid(g)+"|"+g.title;
@@ -135,7 +137,7 @@ function cardHTML(g){
  const link=g.link?`<a class="link" href="${esc(g.link)}" target="_blank" rel="noopener">Voir le produit ↗</a>`:"";
  let act;
  if(g.by){
-  act=`<div class="who">Offert par <b>${esc(g.by)}</b>${mine?" (toi)":""}</div>${mine?`<button class="txt" data-cancel="${id}">Annuler ma réservation</button>`:""}`;
+  act=`<div class="who">Offert par <b>${esc(g.by)}</b>${mine?" (toi)":""}</div>${mine&&addr?`<div class="ship"><b>Envoi par colis</b><span>${esc(addr)}</span><button class="txt" data-copy>Copier l'adresse</button></div>`:""}${mine?`<button class="txt" data-cancel="${id}">Annuler ma réservation</button>`:""}`;
  }else if(openFor===id){
   act=`<form class="claim" data-form="${id}"><input name="n" required maxlength="40" placeholder="Ton prénom" value="${esc(store.get("noel-name",""))}" aria-label="Ton prénom"><div class="two"><button ${busy?"disabled":""}>Confirmer</button><button type="button" class="ghost" data-close>✕</button></div></form>`;
  }else{
@@ -166,7 +168,7 @@ async function reserve(g,name){
  try{
   const d=await post({action:"reserve",row:g.row,title:g.title,name});
   if(d.gifts)gifts=d.gifts;
-  if(d.ok){tokens[tkey(g)]=d.token;store.set("noel-tokens2",tokens);openFor=null;lastPop=gid(g);msg("C'est noté, merci "+name+" !")}
+  if(d.ok){tokens[tkey(g)]=d.token;store.set("noel-tokens2",tokens);if(d.address){addr=d.address;store.set("noel-address",addr)}openFor=null;lastPop=gid(g);msg("C'est noté, merci "+name+" !"+(addr?" Si tu veux l'envoyer par colis, l'adresse est indiquée sur la carte du cadeau.":""))}
   else if(d.error==="taken"){openFor=null;msg("Oups, quelqu'un vient juste de le réserver !")}
   else if(d.error==="changed"||d.error==="not_found"){openFor=null;msg("La liste vient de changer, jette un œil à nouveau.")}
   else msg("La réservation n'a pas marché, réessaie.");
@@ -188,6 +190,7 @@ document.addEventListener("click",e=>{
  const t=e.target.closest("button");if(!t||busy)return;
  if(t.dataset.open){openFor=t.dataset.open;render()}
  else if(t.hasAttribute("data-close")){openFor=null;render()}
+ else if(t.hasAttribute("data-copy")){navigator.clipboard?.writeText(addr).then(()=>{t.textContent="Adresse copiée ✓"},()=>{})}
  else if(t.dataset.cancel){const g=byId(t.dataset.cancel);if(g)cancel(g)}
 });
 document.addEventListener("submit",e=>{
